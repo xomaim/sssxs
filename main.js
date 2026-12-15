@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const path = require('path');
+const crypto = require('crypto');
 
 async function getJson(url, opt) {
   const r = await fetch(url, opt);
@@ -9,7 +10,18 @@ async function getJson(url, opt) {
 const iconUrl = (ids) =>
   `https://thumbnails.roblox.com/v1/games/icons?universeIds=${ids}&returnPolicy=PlaceHolder&size=150x150&format=Png&isCircular=false`;
 
-// username -> id, display name, headshot
+// Roblox renders thumbnails lazily, so retry a few times until the image is ready
+async function thumb(url) {
+  for (let i = 0; i < 4; i++) {
+    const t = await getJson(url);
+    const d = t.data && t.data[0];
+    if (d && d.imageUrl) return d.imageUrl;
+    await new Promise((r) => setTimeout(r, 600));
+  }
+  return null;
+}
+
+// username -> id, display name, headshot, full-body avatar (with everything worn)
 ipcMain.handle('roblox:lookup', async (_e, name) => {
   try {
     const j = await getJson('https://users.roblox.com/v1/usernames/users', {
@@ -19,11 +31,40 @@ ipcMain.handle('roblox:lookup', async (_e, name) => {
     });
     const u = j.data && j.data[0];
     if (!u) return null;
-    const t = await getJson(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${u.id}&size=150x150&format=Png&isCircular=false`);
-    return { id: u.id, name: u.name, displayName: u.displayName, imageUrl: (t.data && t.data[0] && t.data[0].imageUrl) || null };
+    const [imageUrl, bodyUrl] = await Promise.all([
+      thumb(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${u.id}&size=150x150&format=Png&isCircular=false`).catch(() => null),
+      thumb(`https://thumbnails.roblox.com/v1/users/avatar?userIds=${u.id}&size=420x420&format=Png&isCircular=false`).catch(() => null),
+    ]);
+    return { id: u.id, name: u.name, displayName: u.displayName, imageUrl, bodyUrl };
   } catch (e) {
     return null;
   }
+});
+
+// search any Roblox game by name
+ipcMain.handle('roblox:search', async (_e, q) => {
+  q = String(q).slice(0, 60);
+  let items = [];
+  try {
+    const j = await getJson(`https://apis.roblox.com/search-api/omni-search?searchQuery=${encodeURIComponent(q)}&sessionId=${crypto.randomUUID()}&pageType=all`);
+    (j.searchResults || []).forEach((g) => {
+      if (g.contentGroupType === 'Game') (g.contents || []).forEach((c) => items.push({ universeId: c.universeId, name: c.name, placeId: c.rootPlaceId }));
+    });
+  } catch (e) { /* try the older endpoint below */ }
+  if (!items.length) {
+    try {
+      const j = await getJson(`https://games.roblox.com/v1/games/list?keyword=${encodeURIComponent(q)}&startRows=0&maxRows=40`);
+      (j.games || []).forEach((c) => items.push({ universeId: c.universeId, name: c.name, placeId: c.placeId }));
+    } catch (e) { return null; }
+  }
+  items = items.filter((x) => x.universeId && x.placeId).slice(0, 36);
+  if (!items.length) return [];
+  const icons = {};
+  try {
+    const t = await getJson(iconUrl(items.map((x) => x.universeId).join(',')));
+    (t.data || []).forEach((d) => { icons[d.targetId] = d.imageUrl; });
+  } catch (e) { /* icons are optional */ }
+  return items.map((x) => ({ name: x.name, placeId: x.placeId, icon: icons[x.universeId] || null }));
 });
 
 // ownership check: is the code in the user's profile About text?

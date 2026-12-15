@@ -29,7 +29,7 @@ body{display:grid;place-items:center;overflow:hidden;font-family:var(--font)}
   box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 .5px rgba(255,255,255,.12)}
 #grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:6;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
-.dots{position:absolute;left:15px;top:15px;display:flex;gap:6px;z-index:8}
+.dots{position:absolute;right:15px;top:15px;display:flex;flex-direction:row-reverse;gap:6px;z-index:8}
 .dots i{width:11px;height:11px;border-radius:50%}
 .dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
 
@@ -65,7 +65,7 @@ body{display:grid;place-items:center;overflow:hidden;font-family:var(--font)}
 #hero .btn{margin-top:18px;width:118px;padding:0}
 
 /* cards */
-#bar{position:absolute;left:50%;top:152px;margin-left:-60px;width:120px;height:3px;display:flex;gap:8px;z-index:4;
+#bar{position:absolute;left:50%;top:152px;margin-left:-92px;width:184px;height:3px;display:flex;gap:8px;z-index:4;
   opacity:0;transition:opacity .6s ease,top .9s cubic-bezier(.3,.8,.2,1)}
 #bar.on{opacity:1}
 #bar i{flex:1;border-radius:3px;background:rgba(255,255,255,.26);position:relative;overflow:hidden}
@@ -95,15 +95,18 @@ body{display:grid;place-items:center;overflow:hidden;font-family:var(--font)}
   transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
 .keys input:focus{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.13);box-shadow:none}
 .keys input::selection{background:transparent}
+.keys input:placeholder-shown{caret-color:#fff}
 .keys.shake{animation:shake .4s ease}
 @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .btn.glow{background:#fff;color:#0a0a12;box-shadow:0 0 14px rgba(255,255,255,.65),0 0 34px rgba(255,255,255,.32)}
-.btn.glow:hover{box-shadow:0 0 18px rgba(255,255,255,.85),0 0 44px rgba(255,255,255,.45)}
+.btn.glow.ghost{background:rgba(255,255,255,.2);color:rgba(255,255,255,.55);box-shadow:none}
+.btn.glow:not(.ghost):hover{box-shadow:0 0 18px rgba(255,255,255,.85),0 0 44px rgba(255,255,255,.45)}
 .row{display:flex;align-items:center;gap:22px;margin-top:22px}
 .txt{font-size:9px;font-weight:600;color:var(--ink);padding:9px 10px;border-radius:99px;transition:background .25s ease,transform .18s ease}
 .txt.hov{background:rgba(255,255,255,.12)}
 .txt.press{transform:scale(.95)}
-.buy{margin-top:14px;font-size:8.5px;color:var(--mute);display:flex;gap:4px;align-items:center}
+.msg{margin-top:14px;height:12px;font-size:9px;font-weight:500;color:#ff8a9a;opacity:0;transition:opacity .25s ease}
+.msg.show{opacity:1}
 .chk{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:8.5px;color:var(--mute)}
 .chk b{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.5)}
 .box{width:12px;height:12px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:background .25s ease,border-color .25s ease}
@@ -112,7 +115,18 @@ body{display:grid;place-items:center;overflow:hidden;font-family:var(--font)}
 .box.ck svg{stroke-dashoffset:0}
 .c2 .btn{margin-top:18px}
 
-#back{position:absolute;left:29px;bottom:29px;z-index:5;font-size:8px;color:var(--mute);display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .6s ease}
+.card.c3{width:378px;height:290px;margin:-145px 0 0 -189px;transform:translateX(80px) scale(.98)}
+.avatar{position:relative;z-index:10;width:76px;height:76px;margin-top:22px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(125,255,214,.35),rgba(165,139,255,.38));border:1px solid rgba(255,255,255,.22);
+  font:600 28px/1 var(--font);color:#fff;cursor:grab;touch-action:none;user-select:none;-webkit-app-region:no-drag;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);transition:box-shadow .2s ease,scale .2s ease}
+.avatar.drag{cursor:grabbing;scale:1.1;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.avatar img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.field{width:250px;height:30px;box-sizing:border-box;padding:0 12px;border-radius:9px;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.05);
+  color:var(--ink);font:500 10.5px/1 var(--font);outline:none;caret-color:#fff;-webkit-app-region:no-drag;transition:background .2s ease}
+.field:focus{background:rgba(255,255,255,.13)}
+.field::placeholder{color:var(--mute)}
+#back{position:absolute;left:3px;bottom:7px;padding:22px 30px 22px 26px;z-index:5;font-size:8px;color:var(--mute);display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .6s ease}
 #back.on{opacity:1}
 #cur{position:absolute;left:0;top:0;z-index:9;width:14px;height:20px;opacity:0;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .4s ease;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 #cur.tap{animation:tap .22s ease}
@@ -190,15 +204,15 @@ body.app #cur{display:none}
       <div class="btn pre" id="hbtn">Let's get started</div>
     </div>
 
-    <div id="bar"><i></i><i></i></div>
+    <div id="bar"><i></i><i></i><i></i></div>
 
     <div class="card c1" id="c1">
       <svg class="lg st" style="--i:0"><use href="#mark"/></svg>
       <h2 class="st" style="--i:1">Let's activate your device</h2>
       <p class="st" style="--i:2">Please enter the license key included with your purchase.</p>
-      <div class="keys st" style="--i:3"><input id="k1" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="License key character 1"><input id="k2" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="License key character 2"><input id="k3" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="License key character 3"><input id="k4" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="License key character 4"><input id="k5" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="License key character 5"><input id="k6" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="License key character 6"></div>
-      <div class="row st" style="--i:4"><div class="txt" id="trial">7-day free trial</div><div class="btn glow" id="activate" style="width:117px;padding:0">Activate license</div></div>
-      <div class="buy st" style="--i:5">Buy a license <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1H1v6h6V5M4.5 1H7v2.5M7 1L3.5 4.5"/></svg></div>
+      <div class="keys st" style="--i:3"><input id="k1" maxlength="1" inputmode="numeric" pattern="[0-9]*" placeholder=" " autocomplete="off" spellcheck="false" aria-label="License key character 1"><input id="k2" maxlength="1" inputmode="numeric" pattern="[0-9]*" placeholder=" " autocomplete="off" spellcheck="false" aria-label="License key character 2"><input id="k3" maxlength="1" inputmode="numeric" pattern="[0-9]*" placeholder=" " autocomplete="off" spellcheck="false" aria-label="License key character 3"><input id="k4" maxlength="1" inputmode="numeric" pattern="[0-9]*" placeholder=" " autocomplete="off" spellcheck="false" aria-label="License key character 4"><input id="k5" maxlength="1" inputmode="numeric" pattern="[0-9]*" placeholder=" " autocomplete="off" spellcheck="false" aria-label="License key character 5"><input id="k6" maxlength="1" inputmode="numeric" pattern="[0-9]*" placeholder=" " autocomplete="off" spellcheck="false" aria-label="License key character 6"></div>
+      <div class="row st" style="--i:4"><div class="txt" id="trial">7-day free trial</div><div class="btn glow ghost" id="activate" style="width:117px;padding:0">Activate license</div></div>
+      <div class="msg" id="msg">Wrong license</div>
     </div>
 
     <div class="card c2" id="c2">
@@ -209,6 +223,14 @@ body.app #cur{display:none}
       <div class="btn ghost st" id="cont" style="--i:4;width:108px;padding:0">Continue free trial</div>
     </div>
 
+
+    <div class="card c3" id="c3">
+      <div class="avatar st" id="avatar" style="--i:0">?</div>
+      <h2 class="st" style="--i:1;margin-top:14px">Your profile</h2>
+      <input class="field st" id="rb" style="--i:2;margin-top:14px" placeholder="Roblox username" autocomplete="off" spellcheck="false">
+      <input class="field st" id="dc" style="--i:3;margin-top:8px" placeholder="Discord" autocomplete="off" spellcheck="false">
+      <div class="btn st" id="done" style="--i:4;width:88px;padding:0;margin-top:16px">Done</div>
+    </div>
 
     <div id="back"><svg width="6" height="9" viewBox="0 0 6 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 1L1.5 4.5L5 8"/></svg>Back</div>
     <svg id="cur" viewBox="0 0 14 20"><path d="M1 1V16L5 12.2L7.6 18.2L10 17.2L7.4 11.4H13L1 1Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
@@ -250,19 +272,19 @@ body.app #cur{display:none}
       e.style.transform='translate('+(x-55)+'px,'+(y-250)+'px) scaleY(.2)'}
   }
 
-  var els={hmark:$('hmark'),hh:$('hh'),hbtn:$('hbtn'),c1:$('c1'),c2:$('c2'),bar:$('bar'),back:$('back'),cur:$('cur'),fade:$('fade'),trial:$('trial'),box:$('box'),cont:$('cont')};
+  var els={hmark:$('hmark'),hh:$('hh'),hbtn:$('hbtn'),c1:$('c1'),c2:$('c2'),c3:$('c3'),bar:$('bar'),back:$('back'),cur:$('cur'),fade:$('fade'),trial:$('trial'),box:$('box'),cont:$('cont')};
   var segs=els.bar.children, timers=[];
   function at(ms,fn){timers.push(setTimeout(fn,ms))}
   function move(x,y,ms){els.cur.style.transitionDuration=(ms||900)+'ms,.4s';els.cur.style.transform='translate('+x+'px,'+y+'px)'}
   function tap(){els.cur.classList.remove('tap');void els.cur.offsetWidth;els.cur.classList.add('tap')}
   function press(el){el.classList.add('press');setTimeout(function(){el.classList.remove('press')},220)}
   function barTop(t){els.bar.style.top=t+'px'}
-  function fill(n){for(var i=0;i<2;i++)segs[i].classList.toggle('full',i<n)}
+  function fill(n){for(var i=0;i<3;i++)segs[i].classList.toggle('full',i<n)}
 
   function reset(){
     timers.forEach(clearTimeout);timers=[];
     ['hmark','hh','hbtn'].forEach(function(k){els[k].classList.remove('on','off')});
-    ['c1','c2'].forEach(function(k){els[k].classList.remove('on','gone')});
+    ['c1','c2','c3'].forEach(function(k){els[k].classList.remove('on','gone')});
     els.bar.classList.remove('on');barTop(152);fill(0);els.back.classList.remove('on');
     els.box.classList.remove('ck');els.cont.classList.add('ghost');
     els.cur.style.transition='none';els.cur.style.opacity=0;els.cur.style.transform='translate(430px,540px)';
@@ -322,14 +344,39 @@ body.app #cur{display:none}
     });
     el.addEventListener('focus',function(){el.select()});
   });
+  var actEl=$('activate'),msgEl=$('msg');
+  function upd(){actEl.classList.toggle('ghost',!ks.every(function(k){return k.value}))}
+  ks.forEach(function(k){k.addEventListener('input',function(){upd();msgEl.classList.remove('show')})});
+
+  /* draggable avatar + roblox lookup */
+  var av=$('avatar'),rb=$('rb'),dc=$('dc'),ax=0,ay=0,hasImg=false,last='';
+  (function(){
+    var sx,sy,ox,oy,on=false;
+    av.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;sy=e.clientY;ox=ax;oy=ay;av.setPointerCapture(e.pointerId);av.classList.add('drag')});
+    av.addEventListener('pointermove',function(e){if(!on)return;ax=ox+(e.clientX-sx);ay=oy+(e.clientY-sy);av.style.translate=ax+'px '+ay+'px'});
+    function end(){on=false;av.classList.remove('drag')}
+    av.addEventListener('pointerup',end);av.addEventListener('pointercancel',end);
+  })();
+  function letter(){if(!hasImg)av.textContent=rb.value.trim()?rb.value.trim()[0].toUpperCase():'?'}
+  rb.addEventListener('input',function(){hasImg=false;letter()});
+  function lookup(){
+    var v=rb.value.trim();if(!v||v===last)return;last=v;
+    var A=window.aurora;if(!A||!A.roblox)return;
+    A.roblox(v).then(function(r){
+      if(r&&r.imageUrl){var im=new Image();im.onload=function(){av.textContent='';av.appendChild(im);hasImg=true};im.src=r.imageUrl}
+    }).catch(function(){});
+  }
+  rb.addEventListener('keydown',function(e){if(e.key==='Enter'){lookup();dc.focus()}});
+  rb.addEventListener('blur',lookup);
+  function resetProfile(){rb.value='';dc.value='';last='';hasImg=false;ax=ay=0;av.style.translate='0 0';av.textContent='?'}
   run();
   if(!APP)setInterval(run,13333);
 
   /* interactive steps (desktop app) */
   if(APP){
-    var cur=0,cards=[null,els.c1,els.c2],tops=[0,152,168];
+    var cur=0,cards=[null,els.c1,els.c2,els.c3],tops=[0,152,168,152];
     function go(n){
-      if(n===cur||n<0||n>2)return;
+      if(n===cur||n<0||n>3)return;
       var fwd=n>cur;
       if(cur===0){['hmark','hh','hbtn'].forEach(function(k){els[k].classList.remove('on');els[k].classList.add('off')})}
       else{cards[cur].classList.remove('on');if(fwd)cards[cur].classList.add('gone')}
@@ -346,15 +393,20 @@ body.app #cur{display:none}
     click(els.hbtn,function(){press(els.hbtn);go(1)});
     click(els.trial,function(){go(2)});
     click($('chk'),function(){var on=els.box.classList.toggle('ck');els.cont.classList.toggle('ghost',!on)});
-    function finish(){
-      ks.forEach(function(k){k.value=''});els.box.classList.remove('ck');els.cont.classList.add('ghost');go(0);
+    function finish(){go(3)}
+    function done(){
+      ks.forEach(function(k){k.value=''});upd();els.box.classList.remove('ck');els.cont.classList.add('ghost');
+      go(0);setTimeout(resetProfile,700);
     }
+    click($('done'),done);
     click(els.cont,function(){if(!els.cont.classList.contains('ghost'))finish()});
     function activate(){
+      if(actEl.classList.contains('ghost'))return;
       var code=ks.map(function(k){return k.value}).join('');
       if(code==='734562'){finish();return}
+      msgEl.classList.add('show');
       var kb=document.querySelector('.keys');kb.classList.remove('shake');void kb.offsetWidth;kb.classList.add('shake');
-      ks.forEach(function(k){k.value=''});ks[0].focus();
+      ks.forEach(function(k){k.value=''});upd();ks[0].focus();
     }
     click($('activate'),function(){press($('activate'));activate()});
     ks[5].addEventListener('keydown',function(e){if(e.key==='Enter')activate()});

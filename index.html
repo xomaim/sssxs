@@ -127,6 +127,55 @@ body{display:grid;place-items:center;overflow:hidden;font-family:var(--font)}
   color:var(--ink);font:500 10.5px/1 var(--font);outline:none;caret-color:#fff;-webkit-app-region:no-drag;transition:background .2s ease}
 .field:focus{background:rgba(255,255,255,.13)}
 .field::placeholder{color:var(--mute)}
+.card.c4{width:378px;height:290px;margin:-145px 0 0 -189px;transform:translateX(80px) scale(.98)}
+.card.c3.on,.card.c4.on{transform:none}
+.card.c3.gone,.card.c4.gone{transform:translateX(-80px) scale(.98)}
+.code{margin-top:16px;padding:9px 16px;border-radius:9px;background:rgba(255,255,255,.09);border:1px dashed rgba(255,255,255,.25);
+  font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#fff;cursor:pointer;-webkit-app-region:no-drag}
+#home{position:absolute;inset:0;z-index:4;opacity:0;filter:blur(10px);pointer-events:none;transition:opacity .8s ease,filter .8s ease}
+#home.on{opacity:1;filter:none;pointer-events:auto}
+#home .top{position:absolute;left:50%;top:38px;width:124px;margin-left:-62px}
+#home .play{width:124px;height:40px;padding:0;font-size:12px}
+.gicon{position:absolute;right:calc(100% + 12px);top:0;width:40px;height:40px;border-radius:11px;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(125,255,214,.35),rgba(165,139,255,.38));border:1px solid rgba(255,255,255,.22);
+  font:600 16px/1 var(--font);color:#fff;cursor:pointer;transition:transform .2s ease;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.gicon:hover{transform:scale(1.08)}
+.gicon img,.pitem img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;right:30px;top:42px;display:flex;align-items:center;gap:10px}
+.havatar{position:relative;z-index:12;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;
+  background:linear-gradient(145deg,rgba(125,255,214,.35),rgba(165,139,255,.38));border:1px solid rgba(255,255,255,.22);
+  font:600 15px/1 var(--font);color:#fff;cursor:grab;touch-action:none;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:box-shadow .2s ease,scale .2s ease}
+.havatar.drag{cursor:grabbing;scale:1.12;box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.havatar img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.who{display:flex;flex-direction:column;gap:3px}
+.dn{font:600 11px/1 var(--font);color:var(--ink);display:flex;align-items:center;gap:5px}
+.dn svg{width:11px;height:11px;display:none}
+.dn.ver svg{display:block}
+.un{font:500 9.5px/1 var(--font);color:var(--mute)}
+.news{position:absolute;left:50%;top:288px;width:600px;margin-left:-300px}
+.nh{font:600 9px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.ncards{display:flex;gap:12px}
+.ncard{flex:1;min-width:0;height:150px;box-sizing:border-box;padding:16px;border-radius:18px;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.04));border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+.ntag{align-self:flex-start;font:600 8px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;color:#04130e;background:linear-gradient(135deg,var(--mint),#c9bfff)}
+.nt{margin-top:auto;font:600 12px/1.25 var(--font);color:var(--ink)}
+.nb{margin-top:6px;font:400 9.5px/1.5 var(--font);color:var(--mute)}
+.picker{position:absolute;inset:0;z-index:3;box-sizing:border-box;padding:46px 40px 26px;display:flex;flex-direction:column;
+  background:rgba(6,6,12,.78);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.picker.on{opacity:1;pointer-events:auto}
+.ph{display:flex;align-items:center;justify-content:space-between;font:600 14px/1 var(--font);color:var(--ink);margin-bottom:20px}
+.ph i{font-style:normal;font-size:20px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 10px}
+.ph i:hover{color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px 12px;overflow-y:auto;min-height:0;padding-bottom:8px}
+.pgrid::-webkit-scrollbar{width:6px}.pgrid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+.pitem{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-width:0}
+.pitem .pi{width:84px;height:84px;border-radius:18px;overflow:hidden;display:grid;place-items:center;font:600 22px/1 var(--font);color:#fff;
+  background:linear-gradient(145deg,rgba(125,255,214,.3),rgba(165,139,255,.32));border:1px solid rgba(255,255,255,.14);transition:transform .2s ease,box-shadow .2s ease}
+.pitem:hover .pi{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 18px rgba(255,255,255,.18)}
+.pitem span{font:500 9.5px/1.3 var(--font);color:var(--ink);text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pnote{grid-column:1/-1;text-align:center;font:500 10px/1.5 var(--font);color:var(--mute);padding:40px 0}
+body.app #home .gicon,body.app #home .play,body.app .havatar,body.app .picker,body.app .ncard{-webkit-app-region:no-drag}
 #back{position:absolute;left:3px;bottom:7px;padding:22px 30px 22px 26px;z-index:5;font-size:8px;color:var(--mute);display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .6s ease}
 #back.on{opacity:1}
 #cur{position:absolute;left:0;top:0;z-index:9;width:14px;height:20px;opacity:0;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .4s ease;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
@@ -230,7 +279,36 @@ body.app #cur{display:none}
       <h2 class="st" style="--i:1;margin-top:14px">Your profile</h2>
       <input class="field st" id="rb" style="--i:2;margin-top:14px" placeholder="Roblox username" autocomplete="off" spellcheck="false">
       <input class="field st" id="dc" style="--i:3;margin-top:8px" placeholder="Discord" autocomplete="off" spellcheck="false">
-      <div class="btn st" id="done" style="--i:4;width:88px;padding:0;margin-top:16px">Done</div>
+      <div class="btn st" id="pnext" style="--i:4;width:88px;padding:0;margin-top:14px">Continue</div>
+      <div class="msg" id="pmsg"></div>
+    </div>
+
+    <div class="card c4" id="c4">
+      <svg class="lg st" style="--i:0"><use href="#mark"/></svg>
+      <h2 class="st" style="--i:1">Verify it's you</h2>
+      <p class="st" style="--i:2;max-width:280px">Add this code to the About section of your Roblox profile, then press Verify. No password needed.</p>
+      <div class="code st" id="vcode" style="--i:3" title="Click to copy">aurora-000000</div>
+      <div class="row st" style="--i:4;margin-top:16px;gap:14px"><div class="txt" id="skip">Skip for now</div><div class="btn glow" id="verify" style="width:100px;padding:0">Verify</div></div>
+      <div class="msg" id="vmsg"></div>
+    </div>
+
+    <div id="home">
+      <div class="top">
+        <div class="gicon" id="gicon" title="Choose a game">R</div>
+        <div class="btn glow play" id="play">Play</div>
+      </div>
+      <div class="chip">
+        <div class="havatar" id="havatar">?</div>
+        <div class="who">
+          <div class="dn" id="dn"><span id="dnt">Player</span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="6" fill="#7dffd6"/><path d="M3.4 6.2L5.2 8L8.7 4.2" fill="none" stroke="#04130e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="un" id="un">@username</div>
+        </div>
+      </div>
+      <div class="news"><div class="nh">Aurora news</div><div class="ncards" id="ncards"></div></div>
+      <div class="picker" id="picker">
+        <div class="ph"><span>Roblox games</span><i id="pclose" title="Close">&times;</i></div>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
     </div>
 
     <div id="back"><svg width="6" height="9" viewBox="0 0 6 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 1L1.5 4.5L5 8"/></svg>Back</div>
@@ -273,7 +351,7 @@ body.app #cur{display:none}
       e.style.transform='translate('+(x-55)+'px,'+(y-250)+'px) scaleY(.2)'}
   }
 
-  var els={hmark:$('hmark'),hh:$('hh'),hbtn:$('hbtn'),c1:$('c1'),c2:$('c2'),c3:$('c3'),bar:$('bar'),back:$('back'),cur:$('cur'),fade:$('fade'),trial:$('trial'),box:$('box'),cont:$('cont')};
+  var els={hmark:$('hmark'),hh:$('hh'),hbtn:$('hbtn'),c1:$('c1'),c2:$('c2'),c3:$('c3'),c4:$('c4'),bar:$('bar'),back:$('back'),cur:$('cur'),fade:$('fade'),trial:$('trial'),box:$('box'),cont:$('cont')};
   var segs=els.bar.children, timers=[];
   function at(ms,fn){timers.push(setTimeout(fn,ms))}
   function move(x,y,ms){els.cur.style.transitionDuration=(ms||900)+'ms,.4s';els.cur.style.transform='translate('+x+'px,'+y+'px)'}
@@ -285,7 +363,7 @@ body.app #cur{display:none}
   function reset(){
     timers.forEach(clearTimeout);timers=[];
     ['hmark','hh','hbtn'].forEach(function(k){els[k].classList.remove('on','off')});
-    ['c1','c2','c3'].forEach(function(k){els[k].classList.remove('on','gone')});
+    ['c1','c2','c3','c4'].forEach(function(k){els[k].classList.remove('on','gone')});
     els.bar.classList.remove('on');barTop(152);fill(0);els.back.classList.remove('on');
     els.box.classList.remove('ck');els.cont.classList.add('ghost');
     els.cur.style.transition='none';els.cur.style.opacity=0;els.cur.style.transform='translate(430px,540px)';
@@ -377,36 +455,53 @@ body.app #cur{display:none}
 
   /* interactive steps (desktop app) */
   if(APP){
-    var cur=0,cards=[null,els.c1,els.c2,els.c3],tops=[0,152,168,152];
+    var cur=0,cards=[null,els.c1,els.c2,els.c3,els.c4],tops=[0,152,168,152,152],A=window.aurora||{};
+    var home=$('home'),picker=$('picker'),vcode='';
+    var me={id:null,name:'',display:'',img:null,verified:false};
+    var game={name:'Rivals',placeId:17625359962,icon:null};
+    /* edit these to change the news cards */
+    var NEWS=[
+      {tag:'Welcome',title:'Welcome to Aurora',body:'Your launcher is set up. Pick a game and press Play.'},
+      {tag:'Account',title:'Get verified',body:'Add your code to your Roblox profile to show the verified check.'},
+      {tag:'Soon',title:'More on the way',body:'News from the Aurora team will show up here.'}
+    ];
+    function setImg(box,url,fallback){
+      box.textContent=fallback;
+      if(!url)return;
+      var im=new Image();im.onload=function(){box.textContent='';box.appendChild(im)};im.src=url;
+    }
+    function closePicker(){picker.classList.remove('on')}
     function go(n){
-      if(n===cur||n<0||n>3)return;
+      if(n===cur||n<0||n>5)return;
       var fwd=n>cur;
       if(cur===0){['hmark','hh','hbtn'].forEach(function(k){els[k].classList.remove('on');els[k].classList.add('off')})}
+      else if(cur===5){home.classList.remove('on');closePicker()}
       else{cards[cur].classList.remove('on');if(fwd)cards[cur].classList.add('gone')}
-      if(n===0){['hmark','hh','hbtn'].forEach(function(k){els[k].classList.remove('off');els[k].classList.add('on')});els.bar.classList.remove('on');els.back.classList.remove('on')}
-      else{
+      if(n===0){
+        ['hmark','hh','hbtn'].forEach(function(k){els[k].classList.remove('off');els[k].classList.add('on')});
+        els.bar.classList.remove('on');els.back.classList.remove('on');
+      }else if(n===5){
+        fillHome();home.classList.add('on');els.bar.classList.remove('on');els.back.classList.remove('on');
+      }else{
         cards[n].classList.remove('gone');
         setTimeout(function(){cards[n].classList.add('on')},150);
         if(n===1)setTimeout(function(){ks[0].focus()},800);
-        barTop(tops[n]);fill(n);els.bar.classList.add('on');els.back.classList.add('on');
+        if(n===4)newCode();
+        barTop(tops[n]);fill(Math.min(n,3));els.bar.classList.add('on');els.back.classList.add('on');
       }
       layout(n,1.6);cur=n;
     }
-    function click(el,fn){el.addEventListener('click',function(){fn()})}
+    function click(el,fn){el.addEventListener('click',fn)}
+    function say(id,t){var m=$(id);m.textContent=t||'';m.classList.toggle('show',!!t)}
+
     click(els.hbtn,function(){press(els.hbtn);go(1)});
     click(els.trial,function(){go(2)});
     click($('chk'),function(){var on=els.box.classList.toggle('ck');els.cont.classList.toggle('ghost',!on)});
-    function finish(){go(3)}
-    function done(){
-      ks.forEach(function(k){k.value=''});upd();els.box.classList.remove('ck');els.cont.classList.add('ghost');
-      go(0);setTimeout(resetProfile,700);
-    }
-    click($('done'),done);
-    click(els.cont,function(){if(!els.cont.classList.contains('ghost'))finish()});
+    click(els.cont,function(){if(!els.cont.classList.contains('ghost'))go(3)});
     function activate(){
       var code=ks.map(function(k){return k.value}).join('');
       if(code.length<6)return;
-      if(code==='734562'){finish();return}
+      if(code==='734562'){go(3);return}
       msgEl.classList.add('show');
       var kb=document.querySelector('.keys');kb.classList.remove('shake');void kb.offsetWidth;kb.classList.add('shake');
       ks.forEach(function(k){k.value=''});upd();ks[0].focus();
@@ -414,7 +509,92 @@ body.app #cur{display:none}
     click($('activate'),function(){press($('activate'));activate()});
     ks[5].addEventListener('keydown',function(e){if(e.key==='Enter')activate()});
     click(els.back,function(){go(cur-1)});
-    var A=window.aurora||{};
+
+    /* profile -> verify */
+    function nextFromProfile(){
+      var u=rb.value.trim(),b=$('pnext');
+      if(!u){say('pmsg','Enter your Roblox username');return}
+      say('pmsg','');
+      if(!A.roblox){me={id:null,name:u,display:u,img:null,verified:false};go(4);return}
+      b.textContent='Checking...';
+      A.roblox(u).then(function(r){
+        b.textContent='Continue';
+        if(!r){say('pmsg',"Couldn't find that Roblox user");return}
+        me={id:r.id,name:r.name,display:r.displayName||r.name,img:r.imageUrl,verified:false};
+        if(r.imageUrl){var im=new Image();im.onload=function(){av.textContent='';av.appendChild(im);hasImg=true};im.src=r.imageUrl}
+        go(4);
+      }).catch(function(){b.textContent='Continue';say('pmsg',"Couldn't reach Roblox")});
+    }
+    click($('pnext'),nextFromProfile);
+    dc.addEventListener('keydown',function(e){if(e.key==='Enter')nextFromProfile()});
+
+    function newCode(){vcode='aurora-'+Math.floor(100000+Math.random()*900000);$('vcode').textContent=vcode;say('vmsg','')}
+    click($('vcode'),function(){
+      var c=$('vcode');try{navigator.clipboard.writeText(vcode)}catch(e){}
+      c.textContent='Copied!';setTimeout(function(){c.textContent=vcode},900);
+    });
+    click($('verify'),function(){
+      var b=$('verify');
+      if(!A.verify||!me.id){go(5);return}
+      b.textContent='Checking...';
+      A.verify(me.id,vcode).then(function(ok){
+        b.textContent='Verify';
+        if(ok){me.verified=true;go(5)}else say('vmsg','Code not found on your profile yet');
+      }).catch(function(){b.textContent='Verify';say('vmsg',"Couldn't reach Roblox")});
+    });
+    click($('skip'),function(){go(5)});
+
+    /* home */
+    var ha=$('havatar'),newsDone=false,gamesLoaded=false,placeDone=false;
+    (function(){
+      var sx,sy,ox=0,oy=0,x=0,y=0,on=false;
+      ha.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;sy=e.clientY;ox=x;oy=y;ha.setPointerCapture(e.pointerId);ha.classList.add('drag')});
+      ha.addEventListener('pointermove',function(e){if(!on)return;x=ox+(e.clientX-sx);y=oy+(e.clientY-sy);ha.style.translate=x+'px '+y+'px'});
+      function end(){on=false;ha.classList.remove('drag')}
+      ha.addEventListener('pointerup',end);ha.addEventListener('pointercancel',end);
+    })();
+    function fillHome(){
+      $('dnt').textContent=me.display||me.name||'Player';
+      $('un').textContent='@'+(me.name||'username');
+      $('dn').classList.toggle('ver',!!me.verified);
+      setImg(ha,me.img,(me.display||me.name||'?')[0].toUpperCase());
+      if(!newsDone){
+        newsDone=true;
+        $('ncards').innerHTML=NEWS.map(function(n){
+          return '<div class="ncard"><span class="ntag">'+n.tag+'</span><div class="nt">'+n.title+'</div><div class="nb">'+n.body+'</div></div>';
+        }).join('');
+      }
+      setGame(game);
+      if(!placeDone&&A.place){
+        placeDone=true;
+        A.place(game.placeId).then(function(r){if(r)setGame({name:r.name||game.name,placeId:game.placeId,icon:r.icon})}).catch(function(){});
+      }
+    }
+    function setGame(g){game=g;$('gicon').title=g.name;setImg($('gicon'),g.icon,(g.name||'?')[0].toUpperCase())}
+    function openPicker(){
+      picker.classList.add('on');
+      if(gamesLoaded)return;
+      var grid=$('pgrid');
+      if(!A.games){grid.innerHTML='<div class="pnote">The game list loads in the Aurora app.</div>';return}
+      grid.innerHTML='<div class="pnote">Loading games...</div>';
+      A.games().then(function(list){
+        if(!list||!list.length){grid.innerHTML="<div class='pnote'>Couldn't load games. Check your internet and reopen this.</div>";return}
+        gamesLoaded=true;grid.innerHTML='';
+        list.forEach(function(g){
+          var d=document.createElement('div');d.className='pitem';
+          var pi=document.createElement('div');pi.className='pi';setImg(pi,g.icon,(g.name||'?')[0].toUpperCase());
+          var nm=document.createElement('span');nm.textContent=g.name;
+          d.appendChild(pi);d.appendChild(nm);
+          d.addEventListener('click',function(){setGame(g);closePicker()});
+          grid.appendChild(d);
+        });
+      }).catch(function(){grid.innerHTML="<div class='pnote'>Couldn't load games.</div>"});
+    }
+    click($('gicon'),openPicker);
+    click($('pclose'),closePicker);
+    addEventListener('keydown',function(e){if(e.key==='Escape')closePicker()});
+    click($('play'),function(){press($('play'));if(A.play)A.play(game.placeId)});
+
     click($('d-close'),function(){A.close&&A.close()});
     click($('d-min'),function(){A.minimize&&A.minimize()});
   }

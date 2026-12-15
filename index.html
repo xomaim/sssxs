@@ -91,7 +91,10 @@ body{display:grid;place-items:center;overflow:hidden;font-family:var(--font)}
 .card.gone .st{transition-delay:0s}
 
 .keys{display:flex;gap:8px;margin-top:22px}
-.keys i{height:28px;border-radius:9px;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.05)}
+.keys input{width:56px;height:30px;box-sizing:border-box;padding:0;border-radius:9px;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.05);
+  color:var(--ink);font:600 13px/1 var(--font);text-align:center;text-transform:uppercase;caret-color:var(--mint);outline:none;-webkit-app-region:no-drag;
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.keys input:focus{border-color:var(--mint);background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(125,255,214,.14)}
 .row{display:flex;align-items:center;gap:22px;margin-top:22px}
 .txt{font-size:9px;font-weight:600;color:var(--ink);padding:9px 10px;border-radius:99px;transition:background .25s ease,transform .18s ease}
 .txt.hov{background:rgba(255,255,255,.12)}
@@ -190,7 +193,7 @@ body.app #cur{display:none}
       <svg class="lg st" style="--i:0"><use href="#mark"/></svg>
       <h2 class="st" style="--i:1">Let's activate your device</h2>
       <p class="st" style="--i:2">Please enter the license key included with your purchase.</p>
-      <div class="keys st" style="--i:3"><i style="width:55px"></i><i style="width:77px"></i><i style="width:47px"></i><i style="width:49px"></i><i style="width:47px"></i><i style="width:103px"></i></div>
+      <div class="keys st" style="--i:3"><input id="k1" maxlength="1" inputmode="text" autocomplete="off" spellcheck="false" aria-label="License key character 1"><input id="k2" maxlength="1" inputmode="text" autocomplete="off" spellcheck="false" aria-label="License key character 2"><input id="k3" maxlength="1" inputmode="text" autocomplete="off" spellcheck="false" aria-label="License key character 3"><input id="k4" maxlength="1" inputmode="text" autocomplete="off" spellcheck="false" aria-label="License key character 4"><input id="k5" maxlength="1" inputmode="text" autocomplete="off" spellcheck="false" aria-label="License key character 5"><input id="k6" maxlength="1" inputmode="text" autocomplete="off" spellcheck="false" aria-label="License key character 6"></div>
       <div class="row st" style="--i:4"><div class="txt" id="trial">7-day free trial</div><div class="btn ghost" style="width:117px;padding:0">Activate license</div></div>
       <div class="buy st" style="--i:5">Buy a license <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1H1v6h6V5M4.5 1H7v2.5M7 1L3.5 4.5"/></svg></div>
     </div>
@@ -305,6 +308,26 @@ body.app #cur{display:none}
     at(11300,function(){els.fade.style.opacity=1});
     at(11600,function(){els.cur.style.opacity=0});
   }
+  /* license key boxes: type, auto-advance, backspace goes back, paste fills all */
+  var ks=[].slice.call(document.querySelectorAll('.keys input'));
+  ks.forEach(function(el,i){
+    el.addEventListener('input',function(){
+      el.value=el.value.replace(/[^a-z0-9]/gi,'').toUpperCase().slice(-1);
+      if(el.value&&ks[i+1])ks[i+1].focus();
+    });
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Backspace'&&!el.value&&ks[i-1]){e.preventDefault();ks[i-1].value='';ks[i-1].focus()}
+      else if(e.key==='ArrowLeft'&&ks[i-1]){e.preventDefault();ks[i-1].focus()}
+      else if(e.key==='ArrowRight'&&ks[i+1]){e.preventDefault();ks[i+1].focus()}
+    });
+    el.addEventListener('paste',function(e){
+      var t=(e.clipboardData.getData('text')||'').replace(/[^a-z0-9]/gi,'').toUpperCase();
+      if(!t)return;e.preventDefault();
+      for(var j=0;j<t.length&&i+j<ks.length;j++)ks[i+j].value=t[j];
+      ks[Math.min(i+t.length,ks.length-1)].focus();
+    });
+    el.addEventListener('focus',function(){el.select()});
+  });
   run();
   if(!APP)setInterval(run,13333);
 
@@ -320,6 +343,7 @@ body.app #cur{display:none}
       else{
         cards[n].classList.remove('gone');
         setTimeout(function(){cards[n].classList.add('on')},150);
+        if(n===1)setTimeout(function(){ks[0].focus()},800);
         barTop(tops[n]);fill(n);els.bar.classList.add('on');els.back.classList.add('on');
       }
       layout(n,1.6);cur=n;
